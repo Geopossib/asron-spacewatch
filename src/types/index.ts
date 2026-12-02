@@ -1,0 +1,63 @@
+export type ApiError = null | "rate_limited" | "unavailable";
+
+export interface ApiResult<T> {
+  data: T;
+  error: ApiError;
+  fetchedAt: string;
+}
+
+export interface Article {
+  id: number;
+  title: string;
+  url: string;
+  image_url: string;
+  news_site: string;
+  summary: string;
+  published_at: string;
+}
+export type Report = Article;
+
+export interface Launch {
+  id: string;
+  name: string;
+  net: string;
+  status: { id: number; name: string; abbrev: "Go" | "TBD" | "Success" | "Failure" | "Hold" | string };
+  launch_service_provider: { id: number; name: string; type: string };
+  rocket: { configuration: { name: string } };
+  pad: { name: string; location: { name: string; country_code: string } };
+  mission: { name: string; description: string } | null;
+  image: string | null;
+}
+
+export interface SpaceEvent {
+  id: number;
+  name: string;
+  description: string;
+  date: string;
+  type: { name: string };
+  location: string | null;
+  feature_image: string | null;
+  news_url: string | null;
+}
+
+export interface Organisation {
+  id: number;
+  name: string;
+  abbrev: string;
+  type: "Government" | "Commercial" | "Research";
+  country_code: string;
+  region: "Africa" | "Global";
+  logo_url: string | null;
+  description: string;
+  info_url: string | null;
+}
+
+export interface Opportunity {
+  id: string;
+  title: string;
+  category: "Scholarship" | "Fellowship" | "Hackathon" | "Grant" | "Competition";
+  organiser: string;
+  deadline: string;
+  eligibility: string[];
+  applyUrl: string;
+}
