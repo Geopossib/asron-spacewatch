@@ -1,3 +1,4 @@
+import { SpaceImage } from "./Visual";
 import Link from "next/link";
 import type { Article, Launch } from "@/types";
 import Countdown from "./Countdown";
@@ -50,8 +51,7 @@ export function ArticleGrid({ items }: { items: Article[] }) {
       {items.map((a) => (
         <a key={a.id} href={a.url} target="_blank" rel="noreferrer" className="glass group flex flex-col overflow-hidden">
           <div className="h-44 overflow-hidden bg-line">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={a.image_url} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <SpaceImage src={a.image_url} seed={String(a.id)} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
           </div>
           <div className="flex flex-1 flex-col gap-2 p-4">
             <div className="flex justify-between text-xs"><span className="text-cyan-glow">{a.news_site}</span><span className="text-muted">{fmt(a.published_at)}</span></div>
@@ -68,8 +68,7 @@ export function LaunchCard({ l }: { l: Launch }) {
   return (
     <article className="glass flex flex-col overflow-hidden">
       <div className="relative h-40 bg-line">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {l.image && <img src={l.image} alt="" loading="lazy" className="h-full w-full object-cover" />}
+        <SpaceImage src={l.image} seed={l.id} />
         <div className="absolute left-3 top-3"><Badge tone={statusTone(l.status.abbrev)}>{l.status.name}</Badge></div>
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">

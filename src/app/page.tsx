@@ -21,6 +21,8 @@ export default async function HomePage() {
     <div className="space-y-10">
       <ApiNotice error={L.error ?? A.error} />
       <section className="glass relative overflow-hidden p-8 sm:p-12">
+        <div aria-hidden className="pointer-events-none absolute -bottom-52 -right-32 size-[36rem] rounded-full" style={{ background: "radial-gradient(circle at 28% 25%, #2563eb 0%, #172554 38%, #060a1c 72%)", boxShadow: "0 0 90px 8px #22d3ee33, inset 10px 10px 40px #22d3ee66, inset -40px -40px 90px #000c" }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-card via-card/60 to-transparent" />
         <div aria-hidden className="pointer-events-none absolute -right-28 -top-28 size-[30rem] opacity-70">
           {[100, 72, 44].map((p, i) => (
             <div key={p} className="absolute rounded-full border border-cyan-glow/25" style={{ inset: `${(100 - p) / 2}%`, animation: `orbit ${28 + i * 18}s linear infinite ${i % 2 ? "reverse" : ""}` }}>

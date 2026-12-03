@@ -1,3 +1,4 @@
+import { LogoMark } from "@/components/ui/Visual";
 import ApiNotice from "@/components/ui/ApiNotice";
 import EmptyState from "@/components/ui/EmptyState";
 import { Badge, Filters, PageHeader, SearchBox } from "@/components/ui/kit";
@@ -22,7 +23,7 @@ export default async function OrganisationsPage({ searchParams }: { searchParams
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {items.map((o) => (
           <a key={`${o.id}-${o.abbrev}`} href={o.info_url ?? "#"} target="_blank" rel="noreferrer" className="glass flex flex-col gap-2 p-5">
-            <div className="flex items-center justify-between"><span className="font-display text-xl font-semibold text-cyan-glow">{o.abbrev}</span><Badge tone={o.type === "Commercial" ? "amber" : "cyan"}>{o.type}</Badge></div>
+            <div className="flex items-center justify-between"><span className="flex items-center gap-3"><LogoMark src={o.logo_url} abbrev={o.abbrev} /><span className="font-display text-xl font-semibold text-cyan-glow">{o.abbrev}</span></span><Badge tone={o.type === "Commercial" ? "amber" : "cyan"}>{o.type}</Badge></div>
             <p className="font-medium">{o.name}</p>
             <p className="text-xs text-muted">{o.country_code}, {o.region}</p>
             <p className="line-clamp-3 text-sm text-muted">{o.description}</p>

@@ -1,3 +1,4 @@
+import { LogoMark } from "@/components/ui/Visual";
 import ApiNotice from "@/components/ui/ApiNotice";
 import EmptyState from "@/components/ui/EmptyState";
 import { ArticleGrid, PageHeader } from "@/components/ui/kit";
@@ -18,6 +19,7 @@ export default async function AfricaPage() {
         {agencies.map((a) => (
           <a key={a.id} href={a.info_url ?? "#"} target="_blank" rel="noreferrer" className="glass relative overflow-hidden p-5">
             <div aria-hidden className="absolute -right-8 -top-8 size-28 rounded-full border border-cyan-glow/20" />
+            <div className="mb-3"><LogoMark src={a.logo_url} abbrev={a.abbrev} size="size-12" /></div>
             <p className="font-display text-2xl font-semibold text-cyan-glow">{a.abbrev}</p>
             <p className="text-sm font-medium">{a.name}</p>
             <p className="mt-2 line-clamp-3 text-sm text-muted">{a.description}</p>
