@@ -1,7 +1,8 @@
-import { Home, Newspaper, CalendarDays, Rocket, Globe, GraduationCap, Building2, FlaskConical, Info } from "lucide-react";
+import { Home, Newspaper, CalendarDays, Rocket, Globe, GraduationCap, Building2, FlaskConical, Info, Radar } from "lucide-react";
 
 export const NAV = [
   { href: "/", label: "Overview", icon: Home },
+  { href: "/radar", label: "Space Radar", icon: Radar },
   { href: "/news", label: "Space News", icon: Newspaper },
   { href: "/events", label: "Events", icon: CalendarDays },
   { href: "/launches", label: "Launches", icon: Rocket },
