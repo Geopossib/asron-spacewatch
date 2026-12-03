@@ -17,4 +17,4 @@ npm run dev
 
 ## Status
 
-Step 2 complete: layout shell, theme, API layer. Pages for the 9 routes are next.
+Step 3 complete: all 9 pages built on live APIs. Calendar view for Events is still to come.

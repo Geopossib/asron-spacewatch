@@ -1,0 +1,8 @@
+[
+  { "id": "o1", "title": "NASA International Space Apps Challenge", "category": "Hackathon", "organiser": "NASA", "deadline": "2027-09-30", "eligibility": ["Open to all", "Teams worldwide"], "applyUrl": "https://www.spaceappschallenge.org" },
+  { "id": "o2", "title": "Space Studies Programme Scholarship", "category": "Scholarship", "organiser": "International Space University", "deadline": "2027-03-15", "eligibility": ["Graduate", "African applicants encouraged"], "applyUrl": "https://www.isunet.edu" },
+  { "id": "o3", "title": "UN Space Applications Fellowship", "category": "Fellowship", "organiser": "UN Office for Outer Space Affairs", "deadline": "2027-04-30", "eligibility": ["Early-career", "Developing countries"], "applyUrl": "https://www.unoosa.org" },
+  { "id": "o4", "title": "ESA Academy Student Challenge", "category": "Competition", "organiser": "European Space Agency", "deadline": "2027-02-28", "eligibility": ["University students", "Team of 3 or more"], "applyUrl": "https://www.esa.int" },
+  { "id": "o5", "title": "Small Satellite Research Grant", "category": "Grant", "organiser": "ASRON Partners", "deadline": "2027-06-01", "eligibility": ["Researchers", "African institutions"], "applyUrl": "https://example.org/apply" },
+  { "id": "o6", "title": "Youth Cubesat Design Competition", "category": "Competition", "organiser": "ASRON Partners", "deadline": "2027-05-10", "eligibility": ["Ages 18 to 25", "Africa-based"], "applyUrl": "https://example.org/cubesat" }
+]
