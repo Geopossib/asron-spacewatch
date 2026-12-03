@@ -68,6 +68,6 @@ export interface RadarItem {
   publishedAt: string; category: RadarCategory; africa: boolean; image: string | null;
 }
 export interface RadarResult {
-  items: RadarItem[]; sources: { name: string; ok: boolean; count: number }[];
+  items: RadarItem[]; sources: { name: string; ok: boolean; count: number; note?: string }[];
   error: ApiError; fetchedAt: string;
 }

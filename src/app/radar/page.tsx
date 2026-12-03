@@ -69,7 +69,7 @@ export default async function RadarPage({ searchParams }: { searchParams: Promis
 
       <details className="glass mt-10 p-4 text-sm">
         <summary className="cursor-pointer font-medium">Source status</summary>
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2">{r.sources.map((s) => <li key={s.name} className="flex justify-between"><span>{s.name}</span><span className={s.ok ? "text-emerald-400" : "text-red-400"}>{s.ok ? `${s.count} items` : "unavailable"}</span></li>)}</ul>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">{r.sources.map((s) => <li key={s.name} className="flex justify-between"><span>{s.name}</span><span className={s.ok ? "text-emerald-400" : s.note ? "text-amber-400" : "text-red-400"}>{s.ok ? `${s.count} items` : s.note ?? "unavailable"}</span></li>)}</ul>
       </details>
     </>
   );

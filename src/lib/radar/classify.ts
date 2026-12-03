@@ -12,3 +12,6 @@ export const classify = (text: string): RadarCategory => RULES.find(([, re]) => 
 
 const AFRICA = /\b(africa|african|nigeria|nasrda|south africa|sansa|egypt|egsa|kenya|ghana|ethiopia|rwanda|algeria|morocco|angola|senegal|tunisia|uganda|tanzania|mauritius|zambia|zimbabwe)\b/i;
 export const isAfrica = (text: string) => AFRICA.test(text);
+
+export const urlKey = (u: string) => u.toLowerCase().replace(/^https?:\/\/(www\.)?/, "").split(/[?#]/)[0].replace(/\/$/, "");
+export const SPACE_ONLY = /space|aerospace|satellite|astronom|astrophys|rocket|orbit|nasa|\besa\b|earth observation|remote sensing|geospatial|aviation|avionics|cubesat/i;

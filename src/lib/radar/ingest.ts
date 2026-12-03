@@ -1,8 +1,9 @@
 import { cache } from "react";
 import { XMLParser } from "fast-xml-parser";
-import type { Article, RadarItem, RadarResult } from "@/types";
+import type { Article, RadarCategory, RadarItem, RadarResult } from "@/types";
 import { classify, isAfrica } from "./classify";
 import { FEEDS, SNAPI_PAGES, UA } from "./sources";
+import { JOB_SOURCES } from "./jobs";
 import { getStore } from "./store";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -12,20 +13,24 @@ const text = (v: any): string => (v == null ? "" : typeof v === "object" ? Strin
 const strip = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/g, " ").replace(/\s+/g, " ").trim();
 const urlKey = (u: string) => u.toLowerCase().replace(/^https?:\/\/(www\.)?/, "").split(/[?#]/)[0].replace(/\/$/, "");
 
-function build(source: string, title: string, url: string, summary: string, date: string, image: string | null): RadarItem | null {
+type Opts = { only?: RegExp; fallback?: RadarCategory };
+function build(source: string, title: string, url: string, summary: string, date: string, image: string | null, o: Opts = {}): RadarItem | null {
   title = strip(title);
   if (!title || !/^https?:/.test(url)) return null;
   const d = new Date(date);
   const blob = `${title} ${summary}`;
+  if (o.only && !o.only.test(blob)) return null;
+  let category = classify(blob);
+  if (category === "News" && o.fallback) category = o.fallback;
   return {
     id: urlKey(url), title, url, source, image,
     summary: strip(summary).slice(0, 220), // headline + short excerpt + link only, never full text
     publishedAt: isNaN(+d) ? new Date().toISOString() : d.toISOString(),
-    category: classify(blob), africa: isAfrica(blob),
+    category, africa: isAfrica(blob),
   };
 }
 
-export function parseFeed(xml: string, source: string): RadarItem[] {
+export function parseFeed(xml: string, source: string, o: Opts = {}): RadarItem[] {
   const doc = xp.parse(xml);
   const entries = doc?.rss?.channel ? arr(doc.rss.channel.item) : arr(doc?.feed?.entry);
   return entries.flatMap((e) => {
@@ -33,7 +38,7 @@ export function parseFeed(xml: string, source: string): RadarItem[] {
     const url = typeof links[0] === "string" ? links[0] : (links.find((l) => l["@_rel"] === "alternate") ?? links[0])?.["@_href"] ?? "";
     const img = e.enclosure?.["@_url"] ?? arr(e["media:content"])[0]?.["@_url"] ?? e["media:thumbnail"]?.["@_url"] ?? null;
     const item = build(source, text(e.title), url, text(e.description ?? e.summary ?? e["content:encoded"] ?? e.content),
-      text(e.pubDate ?? e.published ?? e.updated ?? e["dc:date"]), img);
+      text(e.pubDate ?? e.published ?? e.updated ?? e["dc:date"]), img, o);
     return item ? [item] : [];
   });
 }
@@ -45,24 +50,30 @@ async function get(url: string) {
 }
 
 export async function fetchLive(): Promise<RadarResult> {
-  const feedJobs = FEEDS.map(async (f) => ({ name: f.name, items: parseFeed(await (await get(f.url)).text(), f.name) }));
-  const snapiJobs = Array.from({ length: SNAPI_PAGES }, async (_, i) => {
-    const res = await get(`https://api.spaceflightnewsapi.net/v4/articles/?limit=100&offset=${i * 100}`);
-    const { results } = (await res.json()) as { results: Article[] };
-    return results.flatMap((a) => { const it = build(a.news_site, a.title, a.url, a.summary, a.published_at, a.image_url); return it ? [it] : []; });
-  });
-
-  const [feeds, snapi] = await Promise.all([Promise.allSettled(feedJobs), Promise.allSettled(snapiJobs)]);
   const sources: RadarResult["sources"] = [];
   const all: RadarItem[] = [];
-  feeds.forEach((r, i) => {
-    const ok = r.status === "fulfilled";
-    sources.push({ name: FEEDS[i].name, ok, count: ok ? r.value.items.length : 0 });
-    if (ok) all.push(...r.value.items);
-  });
-  const snapiItems = snapi.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
-  sources.push({ name: "Spaceflight News API", ok: snapiItems.length > 0, count: snapiItems.length });
-  all.push(...snapiItems);
+  const collect = (names: string[], res: PromiseSettledResult<RadarItem[]>[]) =>
+    res.forEach((r, i) => {
+      const ok = r.status === "fulfilled";
+      sources.push({ name: names[i], ok, count: ok ? r.value.length : 0 });
+      if (ok) all.push(...r.value);
+    });
+
+  const feeds = Promise.allSettled(FEEDS.map(async (f) => parseFeed(await (await get(f.url)).text(), f.name, f)));
+  const on = JOB_SOURCES.filter((s) => s.enabled);
+  const jobs = Promise.allSettled(on.map((s) => s.run()));
+  const snapi = Promise.allSettled(Array.from({ length: SNAPI_PAGES }, async (_, i) => {
+    const { results } = (await (await get(`https://api.spaceflightnewsapi.net/v4/articles/?limit=100&offset=${i * 100}`)).json()) as { results: Article[] };
+    return results.flatMap((a) => { const it = build(a.news_site, a.title, a.url, a.summary, a.published_at, a.image_url); return it ? [it] : []; });
+  }));
+
+  const [f, j, n] = await Promise.all([feeds, jobs, snapi]);
+  collect(FEEDS.map((x) => x.name), f);
+  collect(on.map((s) => s.name), j);
+  JOB_SOURCES.filter((s) => !s.enabled).forEach((s) => sources.push({ name: s.name, ok: false, count: 0, note: s.note }));
+  const nItems = n.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
+  sources.push({ name: "Spaceflight News API", ok: nItems.length > 0, count: nItems.length });
+  all.push(...nItems);
 
   const seen = new Map<string, RadarItem>();
   for (const it of all) {
