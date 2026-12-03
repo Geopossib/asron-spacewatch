@@ -17,4 +17,4 @@ npm run dev
 
 ## Status
 
-Step 3 complete: all 9 pages built on live APIs. Calendar view for Events is still to come.
+Step 3 complete: all 9 pages built on live APIs.
