@@ -3,6 +3,7 @@ import { XMLParser } from "fast-xml-parser";
 import type { Article, RadarItem, RadarResult } from "@/types";
 import { classify, isAfrica } from "./classify";
 import { FEEDS, SNAPI_PAGES, UA } from "./sources";
+import { getStore } from "./store";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const xp = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_" });
@@ -43,7 +44,7 @@ async function get(url: string) {
   return res;
 }
 
-export const getRadar = cache(async (): Promise<RadarResult> => {
+export async function fetchLive(): Promise<RadarResult> {
   const feedJobs = FEEDS.map(async (f) => ({ name: f.name, items: parseFeed(await (await get(f.url)).text(), f.name) }));
   const snapiJobs = Array.from({ length: SNAPI_PAGES }, async (_, i) => {
     const res = await get(`https://api.spaceflightnewsapi.net/v4/articles/?limit=100&offset=${i * 100}`);
@@ -70,4 +71,15 @@ export const getRadar = cache(async (): Promise<RadarResult> => {
   }
   const items = [...new Set(seen.values())].sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt));
   return { items, sources, error: items.length ? null : "unavailable", fetchedAt: new Date().toISOString() };
+}
+
+/** Live results merged with the saved archive. Live items win on conflicts. */
+export const getRadar = cache(async (): Promise<RadarResult> => {
+  const store = getStore();
+  const [live, stored] = await Promise.all([fetchLive(), store ? store.load().catch(() => []) : Promise.resolve([] as RadarItem[])]);
+  const m = new Map(stored.map((i) => [i.id, i]));
+  for (const i of live.items) m.set(i.id, i);
+  const items = [...m.values()].sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt));
+  const sources = store ? [...live.sources, { name: "Saved archive", ok: true, count: stored.length }] : live.sources;
+  return { ...live, items, sources, error: items.length ? null : live.error };
 });
