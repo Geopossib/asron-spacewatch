@@ -25,7 +25,7 @@ export function Filters({ param, options, current, base = {} }: { param: string;
       {["All", ...options].map((o) => {
         const on = (o === "All" && !current) || o === current;
         return (
-          <Link key={o} href={href(o === "All" ? undefined : o)} className={`rounded-full border px-3.5 py-1.5 text-sm ${on ? "border-cyan-glow/60 bg-cyan-glow/10 text-cyan-glow" : "border-line text-muted hover:text-fg"}`}>
+          <Link key={o} href={href(o === "All" ? undefined : o)} className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors active:scale-95 ${on ? "border-cyan-glow/60 bg-cyan-glow/10 text-cyan-glow" : "border-line text-muted hover:text-fg"}`}>
             {o}
           </Link>
         );

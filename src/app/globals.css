@@ -44,5 +44,13 @@ body { background: var(--canvas); color: var(--fg); }
   background-attachment: fixed;
 }
 .glass { background: color-mix(in srgb, var(--card) 82%, transparent); border: 1px solid var(--line); border-radius: 1rem; backdrop-filter: blur(8px); transition: border-color .2s, transform .2s; }
-a.glass:hover { border-color: #22d3ee66; }
+a.glass:hover, a.glass:focus-visible { border-color: #22d3ee80; transform: translateY(-3px); box-shadow: 0 12px 32px -12px #22d3ee40, 0 0 0 1px #22d3ee22; }
+a.glass:active { transform: translateY(-1px) scale(.995); }
 @keyframes orbit { to { transform: rotate(360deg); } }
+
+.shimmer { background: linear-gradient(100deg, var(--line) 30%, color-mix(in srgb, var(--line) 55%, #22d3ee33) 50%, var(--line) 70%); background-size: 200% 100%; animation: shimmer 1.6s ease-in-out infinite; }
+@keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+main > * { animation: rise .45s ease-out both; }
+main > *:nth-child(2) { animation-delay: .06s; } main > *:nth-child(3) { animation-delay: .12s; } main > *:nth-child(n+4) { animation-delay: .18s; }
+button, a { -webkit-tap-highlight-color: transparent; }
