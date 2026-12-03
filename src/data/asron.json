@@ -2,15 +2,35 @@
   "mission": "ASRON connects Africa's space community with the news, data and opportunities that move the continent forward.",
   "vision": "An Africa where every student, researcher and builder can see, join and shape the space economy.",
   "programs": [
-    { "title": "Space Intelligence", "text": "Open tracking of launches, missions and policy across Africa and the world." },
-    { "title": "Talent Pathways", "text": "A curated directory of scholarships, fellowships and competitions." },
-    { "title": "Research Exchange", "text": "Summaries and links to the reports that matter for African space science." }
+    {
+      "title": "Space Intelligence",
+      "text": "Open tracking of launches, missions and policy across Africa and the world."
+    },
+    {
+      "title": "Talent Pathways",
+      "text": "A curated directory of scholarships, fellowships and competitions."
+    },
+    {
+      "title": "Research Exchange",
+      "text": "Summaries and links to the reports that matter for African space science."
+    }
   ],
   "team": [
-    { "name": "Name to be added", "role": "Executive Director" },
-    { "name": "Name to be added", "role": "Head of Research" },
-    { "name": "Name to be added", "role": "Programmes Lead" },
-    { "name": "Name to be added", "role": "Partnerships Lead" }
+    {
+      "name": "Goodluck George",
+      "role": "Founder and Co-lead"
+    },
+    {
+      "name": "Natasha Molele",
+      "role": "Co-founder and Co-lead"
+    },
+    {
+      "name": "Rachel Kaze Abiola",
+      "role": "Co-founder and Co-lead"
+    }
   ],
-  "contact": { "email": "hello@example.org", "cta": "Partner with ASRON" }
+  "contact": {
+    "email": "hello@example.org",
+    "cta": "Partner with ASRON"
+  }
 }

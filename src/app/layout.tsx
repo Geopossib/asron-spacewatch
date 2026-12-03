@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   description: "Space news, launches, events and African space intelligence from ASRON.",
 };
 
-// Runs before paint so the saved theme applies without a flash. Dark is the default.
-const themeScript = `try{var t=localStorage.getItem('theme');document.documentElement.classList.toggle('dark',t!=='light')}catch(e){}`;
+// Runs before paint so the saved theme applies without a flash. Light is the default.
+const themeScript = `try{var t=localStorage.getItem('theme');document.documentElement.classList.toggle('dark',t==='dark')}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`dark ${body.variable} ${display.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${body.variable} ${display.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="font-sans antialiased">
         <AppShell>{children}</AppShell>

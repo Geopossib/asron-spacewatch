@@ -17,7 +17,7 @@ export default async function OpportunitiesPage({ searchParams }: { searchParams
       <div className="grid gap-5 md:grid-cols-2">
         {items.map((o) => (
           <article key={o.id} className="glass flex flex-col gap-3 p-5">
-            <div className="flex items-center justify-between"><Badge>{o.category}</Badge><span className="text-sm text-amber-400">Closes {fmt(o.deadline)}</span></div>
+            <div className="flex items-center justify-between"><Badge>{o.category}</Badge><span className="text-sm text-amber-700 dark:text-amber-400">Closes {fmt(o.deadline)}</span></div>
             <h3 className="font-display text-lg font-medium">{o.title}</h3>
             <p className="text-sm text-muted">{o.organiser}</p>
             <div className="flex flex-wrap gap-2">{o.eligibility.map((e) => <Badge key={e} tone="slate">{e}</Badge>)}</div>

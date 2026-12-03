@@ -35,7 +35,7 @@ export function Filters({ param, options, current, base = {} }: { param: string;
   );
 }
 
-const TONES = { cyan: "bg-cyan-glow/15 text-cyan-glow", green: "bg-emerald-500/15 text-emerald-400", amber: "bg-amber-500/15 text-amber-400", red: "bg-red-500/15 text-red-400", slate: "bg-line text-muted" };
+const TONES = { cyan: "bg-cyan-glow/15 text-cyan-glow", green: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400", amber: "bg-amber-500/15 text-amber-700 dark:text-amber-400", red: "bg-red-500/15 text-red-700 dark:text-red-400", slate: "bg-line text-muted" };
 export function Badge({ children, tone = "cyan" }: { children: React.ReactNode; tone?: keyof typeof TONES }) {
   return <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${TONES[tone]}`}>{children}</span>;
 }
