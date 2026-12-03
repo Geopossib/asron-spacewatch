@@ -55,7 +55,7 @@ export interface Organisation {
 export interface Opportunity {
   id: string;
   title: string;
-  category: "Scholarship" | "Fellowship" | "Hackathon" | "Grant" | "Competition";
+  category: "Internship" | "Scholarship" | "Fellowship" | "Hackathon" | "Grant" | "Competition";
   organiser: string;
   deadline: string;
   eligibility: string[];

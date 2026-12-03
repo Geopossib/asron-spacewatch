@@ -12,7 +12,7 @@ export default async function OpportunitiesPage({ searchParams }: { searchParams
   return (
     <>
       <PageHeader title="Opportunities" sub="Scholarships, fellowships, hackathons and grants. Sorted by the nearest deadline." />
-      <Filters param="category" options={["Scholarship", "Fellowship", "Hackathon", "Grant", "Competition"]} current={category} />
+      <Filters param="category" options={["Internship", "Scholarship", "Fellowship", "Hackathon", "Grant", "Competition"]} current={category} />
       {items.length === 0 && <EmptyState title="Nothing in this category yet" hint="Add entries in src/data/opportunities.json." />}
       <div className="grid gap-5 md:grid-cols-2">
         {items.map((o) => (
