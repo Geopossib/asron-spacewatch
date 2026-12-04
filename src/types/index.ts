@@ -24,7 +24,7 @@ export interface Launch {
   status: { id: number; name: string; abbrev: "Go" | "TBD" | "Success" | "Failure" | "Hold" | string };
   launch_service_provider: { id: number; name: string; type: string };
   rocket: { configuration: { name: string } };
-  pad: { name: string; location: { name: string; country_code: string } };
+  pad: { name: string; latitude?: string; longitude?: string; location: { name: string; country_code: string } };
   mission: { name: string; description: string } | null;
   image: string | null;
 }

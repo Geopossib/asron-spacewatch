@@ -82,3 +82,17 @@ a.glass:hover, a.glass:focus-visible { transform: perspective(900px) translateY(
     background: linear-gradient(90deg, var(--cyan), #6366f1); animation: grow linear both; animation-timeline: scroll(root); }
   @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 }
+
+/* ---- fx 2 ---- */
+.flip { display: inline-block; animation: flip .45s ease-out both; transform-origin: 50% 0; }
+@keyframes flip { from { transform: perspective(300px) rotateX(-80deg); opacity: 0; } to { transform: none; opacity: 1; } }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+::view-transition-old(root) { animation: vt-out .22s ease both; }
+::view-transition-new(root) { animation: vt-in .32s ease both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+@supports (animation-timeline: view()) {
+  .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  @keyframes reveal { from { opacity: .15; transform: translateY(40px) scale(.97); } to { opacity: 1; transform: none; } }
+}

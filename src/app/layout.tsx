@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Figtree, Sora } from "next/font/google";
 import AppShell from "@/components/layout/AppShell";
+import PageTransition from "@/components/fx/PageTransition";
+import SmoothScroll from "@/components/fx/SmoothScroll";
 import Spotlight from "@/components/fx/Spotlight";
 import "./globals.css";
 
@@ -22,6 +24,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans antialiased">
         <div className="scroll-progress" aria-hidden />
         <Spotlight />
+        <SmoothScroll />
+        <PageTransition />
         <AppShell>{children}</AppShell>
       </body>
     </html>

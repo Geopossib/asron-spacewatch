@@ -40,7 +40,7 @@ export default function Sidebar({ collapsed, mobileOpen, onToggleCollapse, onClo
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto p-3">
+        <nav data-lenis-prevent className="flex-1 space-y-1 overflow-y-auto p-3">
           {NAV.map(({ href, label, icon: Icon }) => {
             const active = isActive(href);
             return (

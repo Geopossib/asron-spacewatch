@@ -15,7 +15,7 @@ export default function Countdown({ to, big = false }: { to: string; big?: boole
     <div className="flex gap-2" role="timer" aria-label="Time to launch">
       {parts.map(([u, v]) => (
         <div key={u} className={`rounded-lg border border-line bg-canvas/60 text-center ${big ? "min-w-[4.25rem] px-3 py-2" : "min-w-12 px-2 py-1"}`}>
-          <div className={`font-display font-semibold tabular-nums text-cyan-glow ${big ? "text-3xl" : "text-lg"}`}>{String(v).padStart(2, "0")}</div>
+          <div key={v} className={`flip font-display font-semibold tabular-nums text-cyan-glow ${big ? "text-3xl" : "text-lg"}`}>{String(v).padStart(2, "0")}</div>
           <div className="text-[10px] text-muted">{u}</div>
         </div>
       ))}

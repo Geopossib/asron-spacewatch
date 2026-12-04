@@ -1,3 +1,4 @@
+import Magnetic from "@/components/fx/Magnetic";
 import EmptyState from "@/components/ui/EmptyState";
 import { Badge, Filters, PageHeader, fmt } from "@/components/ui/kit";
 import data from "@/data/opportunities.json";
@@ -21,7 +22,7 @@ export default async function OpportunitiesPage({ searchParams }: { searchParams
             <h3 className="font-display text-lg font-medium">{o.title}</h3>
             <p className="text-sm text-muted">{o.organiser}</p>
             <div className="flex flex-wrap gap-2">{o.eligibility.map((e) => <Badge key={e} tone="slate">{e}</Badge>)}</div>
-            <a href={o.applyUrl} target="_blank" rel="noreferrer" className="mt-auto w-fit rounded-lg bg-indigo-glow px-4 py-2 text-sm font-medium text-white hover:brightness-110">Apply now</a>
+            <Magnetic className="mt-auto w-fit"><a href={o.applyUrl} target="_blank" rel="noreferrer" className="rounded-lg bg-indigo-glow px-4 py-2 text-sm font-medium text-white hover:brightness-110">Apply now</a></Magnetic>
           </article>
         ))}
       </div>
