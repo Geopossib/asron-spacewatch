@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Figtree, Sora } from "next/font/google";
 import AppShell from "@/components/layout/AppShell";
+import Spotlight from "@/components/fx/Spotlight";
 import "./globals.css";
 
 const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
@@ -19,6 +20,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${body.variable} ${display.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="font-sans antialiased">
+        <div className="scroll-progress" aria-hidden />
+        <Spotlight />
         <AppShell>{children}</AppShell>
       </body>
     </html>

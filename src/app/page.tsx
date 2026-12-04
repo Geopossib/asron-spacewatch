@@ -1,5 +1,9 @@
 import Link from "next/link";
 import { Rocket, Orbit, Globe, FileText } from "lucide-react";
+import CountUp from "@/components/fx/CountUp";
+import GlobeScene from "@/components/fx/Globe";
+import RevealText from "@/components/fx/RevealText";
+import Ticker from "@/components/fx/Ticker";
 import ApiNotice from "@/components/ui/ApiNotice";
 import Countdown from "@/components/ui/Countdown";
 import { ArticleGrid, Badge, fmt, statusTone } from "@/components/ui/kit";
@@ -20,8 +24,10 @@ export default async function HomePage() {
   return (
     <div className="space-y-10">
       <ApiNotice error={L.error ?? A.error} />
+      <Ticker items={A.data.slice(0, 8)} />
       <section className="glass relative overflow-hidden p-8 sm:p-12">
-        <div aria-hidden className="pointer-events-none absolute -bottom-52 -right-32 size-[36rem] rounded-full" style={{ background: "radial-gradient(circle at 28% 25%, #2563eb 0%, #172554 38%, #060a1c 72%)", boxShadow: "0 0 90px 8px #22d3ee33, inset 10px 10px 40px #22d3ee66, inset -40px -40px 90px #000c" }} />
+        <div className="aurora" aria-hidden />
+        <GlobeScene className="pointer-events-none absolute -bottom-24 -right-28 w-[24rem] max-w-none sm:-right-8 sm:w-[34rem]" />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-card via-card/60 to-transparent" />
         <div aria-hidden className="pointer-events-none absolute -right-28 -top-28 size-[30rem] opacity-70">
           {[100, 72, 44].map((p, i) => (
@@ -32,7 +38,7 @@ export default async function HomePage() {
         </div>
         <div className="relative max-w-2xl">
           <p className="text-sm text-cyan-glow">Next major launch</p>
-          <h1 className="mt-2 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">{next ? next.name : "Launch data is loading"}</h1>
+          <h1 className="mt-2 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-5xl"><RevealText text={next ? next.name : "Launch data is loading"} /></h1>
           {next && (
             <>
               <p className="mt-3 text-muted">{next.launch_service_provider.name} from {next.pad.location.name}</p>
@@ -50,7 +56,7 @@ export default async function HomePage() {
         {kpis.map(({ label, v, Icon }) => (
           <div key={label} className="glass flex items-center gap-4 p-5">
             <div className="grid size-11 place-items-center rounded-xl bg-indigo-glow/15 text-cyan-glow"><Icon size={22} /></div>
-            <div><p className="font-display text-3xl font-semibold">{v}</p><p className="text-sm text-muted">{label}</p></div>
+            <div><p className="font-display text-3xl font-semibold"><CountUp to={v} /></p><p className="text-sm text-muted">{label}</p></div>
           </div>
         ))}
       </section>

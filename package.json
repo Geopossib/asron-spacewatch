@@ -10,6 +10,7 @@
     "check-sources": "tsx scripts/check-sources.ts"
   },
   "dependencies": {
+    "cobe": "^2.1.0",
     "fast-xml-parser": "^5.12.1",
     "lucide-react": "^0.460.0",
     "next": "^15.1.0",

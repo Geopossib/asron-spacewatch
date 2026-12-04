@@ -56,3 +56,29 @@ a.glass:active { transform: translateY(-1px) scale(.995); }
 main > * { animation: rise .45s ease-out both; }
 main > *:nth-child(2) { animation-delay: .06s; } main > *:nth-child(3) { animation-delay: .12s; } main > *:nth-child(n+4) { animation-delay: .18s; }
 button, a { -webkit-tap-highlight-color: transparent; }
+
+/* ---- fx ---- */
+.glass { position: relative; }
+.glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), #22d3ee24, transparent 70%); }
+.glass:hover::before { opacity: 1; }
+a.glass:hover, a.glass:focus-visible { transform: perspective(900px) translateY(-3px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+
+.aurora { position: absolute; inset: -20%; pointer-events: none; filter: blur(30px); animation: drift 20s ease-in-out infinite alternate;
+  background: radial-gradient(40% 50% at 20% 30%, #22d3ee33, transparent 70%), radial-gradient(35% 45% at 75% 20%, #6366f144, transparent 70%), radial-gradient(40% 40% at 60% 90%, #a855f733, transparent 70%); }
+@keyframes drift { to { transform: translate3d(4%, 3%, 0) scale(1.08); } }
+
+.word-rise { display: inline-block; animation: wordrise .6s ease-out both; }
+@keyframes wordrise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.ticker-wrap { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.ticker { display: flex; width: max-content; animation: ticker 70s linear infinite; }
+.ticker-wrap:hover .ticker { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+.scroll-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { display: block; position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; transform-origin: 0 50%;
+    background: linear-gradient(90deg, var(--cyan), #6366f1); animation: grow linear both; animation-timeline: scroll(root); }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
